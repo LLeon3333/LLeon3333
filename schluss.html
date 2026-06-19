@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>ENDE</title>
+</head>
+<body>
+    <h1>Super gemacht!</h1>
+    <p>Punkte:<span id="punkte"></span></p>
+    <script>
+    let punkte = Number(localStorage.getItem("punkte")) ||0;
+    
+   // localStorage.setItem("punkte",punkte);
+        document.getElementById("punkte").textContent = punkte;
+    </script>
+     <a href="startseite.html">
+        <button>Neustart</button>
+    </a>
+    <script>
+function konfettiRegen() {
+   for (let i = 0; i < 30; i++) {
+       let konfetti = document.createElement("div");
+       konfetti.style.position = "fixed";
+       konfetti.style.left = Math.random() * 100 + "vw";
+       konfetti.style.top = "-20px";
+       konfetti.style.width = "12px";
+       konfetti.style.height = "12px";
+       konfetti.style.pointerEvents = "none";
+       let farben = [
+           "red", "blue", "green", "yellow",
+           "orange", "purple", "pink"
+       ];
+       konfetti.style.backgroundColor =
+           farben[Math.floor(Math.random() * farben.length)];
+       konfetti.style.animation =
+           "fallen " + (Math.random() * 4 + 3) + "s linear forwards";
+       document.body.appendChild(konfetti);
+       setTimeout(() => {
+           konfetti.remove();
+       }, 7000);
+   }
+}
+// Alle 200 Millisekunden neues Konfetti
+setInterval(konfettiRegen, 200);
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fallen {
+   from {
+       transform: translateY(0) rotate(0deg);
+   }
+   to {
+       transform: translateY(110vh) rotate(720deg);
+   }
+}
+`;
+document.head.appendChild(style);
+</script>
+</body>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>RICHTIG!</title>
+</head>
+<body>
+    <p>Punkte:<span id="punkte"></span></p>
+   <script>
+        let punkte = Number(localStorage.getItem("punkte")) || 0;
+        punkte++;
+       
+       localStorage.setItem("punkte",punkte);
+        document.getElementById("punkte").textContent = punkte;
+    </script>
+    <h1>Das ist richtig!</h1> 
+    <img src="richtig.png" height="500px"/><br>
+    <a href="vierteAufgabe.html">
+        <button>Weiter zur nächsten Aufgabe</button>
+    </a>
+    
+</body>
