@@ -34,15 +34,10 @@ button {
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 @media (max-width: 768px) {
-    #punkteAnzeige {
-        position: fixed;
-        top: 10px;
-        right: 10px;
-        background: white;
-        padding: 8px 12px;
-        border-radius: 10px;
-        font-weight: bold;
-        z-index: 1000;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    .menu{
+        flex-direction: column;
+    }
+    .box{
+        width: 100%;
     }
 }
